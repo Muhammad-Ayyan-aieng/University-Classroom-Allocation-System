@@ -4,6 +4,7 @@ import Layout from './components/Layout'
 import Login from './pages/Login'
 import Allocate from './pages/Allocate'
 import Classrooms from './pages/Classrooms'
+import Dashboard from './pages/Dashboard'
 import Faculties from './pages/Faculties'
 import Lectures from './pages/Lectures'
 import Placeholder from './pages/Placeholder'
@@ -18,7 +19,7 @@ export default function App() {
   return (
     <Routes>
       <Route element={<Layout />}>
-        <Route index element={<Placeholder title="Dashboard" />} />
+        <Route index element={<Dashboard />} />
         <Route path="allocate" element={<Allocate />} />
         <Route path="timetables" element={<Timetables />} />
         <Route path="lectures" element={<Lectures />} />
