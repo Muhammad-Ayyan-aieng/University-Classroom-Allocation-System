@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_db
-from app.routers import auth
+from app.routers import auth, faculties
 
 settings = get_settings()
 
@@ -20,6 +20,7 @@ app.add_middleware(
 )
 
 app.include_router(auth.router)
+app.include_router(faculties.router)
 
 
 @app.get("/api/health", tags=["health"])
