@@ -15,6 +15,7 @@ param(
 $ErrorActionPreference = "Stop"
 if (-not $DatabaseUrl) { throw "Give -DatabaseUrl or set `$env:UCAS_DATABASE_URL." }
 $DatabaseUrl = $DatabaseUrl -replace '^postgresql\+psycopg://', 'postgresql://'
+if ($DatabaseUrl -match '-pooler\.') { Write-Warning "This is a pooled (-pooler) URL; pg_dump/pg_restore need the direct one." }
 $item = Get-Item $File
 $hostPart = ([uri]($DatabaseUrl -replace '^postgresql://', 'http://')).Host
 

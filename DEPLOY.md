@@ -16,15 +16,14 @@ The production database starts **empty**. It contains only the administrator acc
 ## 1. Create the database (Neon)
 
 1. Sign up at https://neon.tech (signing in with GitHub is easiest; no card needed).
-2. Create a project:
-   - Name: `ucas`
-   - Region: **AWS Europe Central (Frankfurt)**, which is close to the Render region used below.
-   - Keep the default PostgreSQL version.
-3. On the project dashboard, click **Connect**. Turn **Connection pooling off** and copy the connection string. It looks like:
-   ```
-   postgresql://neondb_owner:XXXXXXXX@ep-something-123456.eu-central-1.aws.neon.tech/neondb?sslmode=require&channel_binding=require
-   ```
-   This string contains the database password. Keep it private: don't commit it and don't paste it into chats.
+2. Create a project (this one uses **AWS US East (N. Virginia)**, PostgreSQL 18). Put the Render service in the same region.
+3. On the project dashboard, click **Connect** and copy **two** connection strings:
+   - **Pooled** (Connection pooling **on**, the host contains `-pooler`). The app uses this one for normal traffic.
+   - **Direct** (Connection pooling **off**). Migrations, backups and restores use this one, because they need a real session that the pooler (PgBouncer, transaction mode) doesn't provide.
+
+   They contain the database password. Keep them private: don't commit them and don't paste them into chats.
+
+   With the Neon CLI (`npm i -g neon`, then `neon login`), `neon env pull --file .env.neon` writes both into `.env.neon`, which git ignores. Don't pull into `.env`: that file holds the local development settings, and pulling into it would point local development at the live database.
 
 ## 2. Deploy the app (Render)
 
@@ -32,9 +31,14 @@ The code must be on GitHub first (`git push`).
 
 1. Sign up at https://render.com with your GitHub account (no card needed for the free plan).
 2. Click **New → Blueprint**. Give Render access to this repository and select it.
-3. Render reads `render.yaml` and shows one service, **ucas**. It asks for **DATABASE_URL**: paste the Neon string from step 1.
-   - `SECRET_KEY` is generated automatically. `APP_ENV=production` is already set.
-4. Click **Apply**. The first build takes about 5–10 minutes. Database tables are created automatically on start.
+3. Render reads `render.yaml` and shows one service, **ucas**, in the Virginia region. It asks for:
+   - **DATABASE_URL**: the pooled Neon string.
+   - **DATABASE_URL_UNPOOLED**: the direct Neon string.
+
+   `SECRET_KEY` is generated automatically. `APP_ENV=production` is already set.
+
+   Creating the service by hand (**New → Web Service**) instead? Choose Language **Docker**, Region **Virginia (US East)**, Instance type **Free**, and leave Root Directory empty. Add the 4 variables above (`APP_ENV=production`, `SECRET_KEY` via **Generate**). Set Health Check Path to `/api/live`.
+4. Click **Apply**. The first build takes about 5–10 minutes. Database tables are created automatically on start, over the direct connection.
 5. When it shows **Live**, open `https://<your-service>.onrender.com/api/health`. You should see:
    ```json
    {"status":"ok","database":"ok"}
@@ -46,7 +50,7 @@ Run this in **PowerShell** (not Git Bash, which cannot hide the password prompt)
 
 ```powershell
 cd backend
-$env:DATABASE_URL = "<the Neon connection string>"
+$env:DATABASE_URL = "<the direct Neon connection string>"
 .venv\Scripts\python -m app.create_admin <your-admin-username>
 Remove-Item Env:DATABASE_URL
 ```
@@ -73,7 +77,7 @@ Neon's free plan is not a backup system. Make your own copies:
 You need Docker Desktop running. In PowerShell, from the project folder:
 
 ```powershell
-.\scripts\backup.ps1 -DatabaseUrl "<the Neon connection string>"
+.\scripts\backup.ps1 -DatabaseUrl "<the direct Neon connection string>"
 ```
 
 This writes `backups\ucas-YYYY-MM-DD-HHMM.dump`. Copy it somewhere safe, such as a USB drive or OneDrive. The file contains all data, including the admin password hash.
@@ -107,9 +111,9 @@ Push to GitHub. Render rebuilds and redeploys automatically, and database migrat
 | Problem | What to check |
 |---------|---------------|
 | Build fails on Render | Open the deploy log in Render; the error is at the end. |
-| `/api/health` shows an error | Check `DATABASE_URL` in Render → Environment. It must be the full Neon string including `?sslmode=require`. |
+| `/api/health` shows an error | Check `DATABASE_URL` and `DATABASE_URL_UNPOOLED` in Render → Environment. Both must be full Neon strings including `?sslmode=require`. |
 | The page takes a minute to load | Normal on the free plan after 15 minutes without use. |
-| Neon password leaked | In Neon, reset the database password. Then update `DATABASE_URL` in Render (Render redeploys) and use the new string for backups. |
+| Neon password leaked | In Neon, reset the database password. Then update both URLs in Render (Render redeploys) and use the new direct string for backups. |
 | Locked out | Wait 15 minutes, or reset the password (step 3). |
 
 ## Other ways to host
