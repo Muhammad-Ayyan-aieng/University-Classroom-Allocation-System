@@ -189,3 +189,4 @@ details > summary { cursor: pointer; }
   .sidebar { position: static; height: auto; }
   .alloc { grid-template-columns: 1fr; }
 }
+a.btn { text-decoration: none; display: inline-block; }

@@ -5,6 +5,7 @@ import Login from './pages/Login'
 import Classrooms from './pages/Classrooms'
 import Faculties from './pages/Faculties'
 import Placeholder from './pages/Placeholder'
+import Teachers from './pages/Teachers'
 
 export default function App() {
   const { username, ready } = useAuth()
@@ -20,7 +21,7 @@ export default function App() {
         <Route path="lectures" element={<Placeholder title="Lectures" />} />
         <Route path="classrooms" element={<Classrooms />} />
         <Route path="faculties" element={<Faculties />} />
-        <Route path="teachers" element={<Placeholder title="Teachers" />} />
+        <Route path="teachers" element={<Teachers />} />
         <Route path="reports" element={<Placeholder title="Reports" />} />
         <Route path="history" element={<Placeholder title="History" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
