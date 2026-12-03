@@ -2,7 +2,7 @@ import os
 
 # Tests use a separate database in the same PostgreSQL server. Must be set before app imports.
 TEST_URL = os.environ.get(
-    "TEST_DATABASE_URL", "postgresql+psycopg://ucas:change-me@localhost:5433/ucas_test"
+    "TEST_DATABASE_URL", "postgresql+psycopg://ucas:change-me@127.0.0.1:5433/ucas_test"
 )
 os.environ["DATABASE_URL"] = TEST_URL
 

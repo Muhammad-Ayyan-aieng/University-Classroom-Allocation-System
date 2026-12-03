@@ -1,6 +1,7 @@
 from datetime import time
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 # Teaching week (SRS 3.4, decision D9). Fixed by the confirmed requirements.
@@ -19,10 +20,21 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=("../.env", ".env"), extra="ignore")
 
     app_env: str = "development"
-    database_url: str = "postgresql+psycopg://ucas:change-me@localhost:5433/ucas"
+    database_url: str = "postgresql+psycopg://ucas:change-me@127.0.0.1:5433/ucas"
     secret_key: str = "dev-insecure-secret-change-me"
     access_token_minutes: int = 60
     cors_origins: str = "http://localhost:5173"
+    # Folder with the built frontend. If it exists, the API also serves the website (single-service hosting).
+    static_dir: str = "static"
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_psycopg_driver(cls, v: str) -> str:
+        # Hosted providers (Neon, Render) give "postgres://" or "postgresql://" URLs; we use the psycopg 3 driver.
+        for prefix in ("postgres://", "postgresql://"):
+            if v.startswith(prefix):
+                return "postgresql+psycopg://" + v[len(prefix):]
+        return v
 
     @property
     def cors_origin_list(self) -> list[str]:

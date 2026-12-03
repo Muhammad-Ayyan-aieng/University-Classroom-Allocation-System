@@ -28,3 +28,16 @@ def test_production_accepts_strong_secret(monkeypatch):
 def test_teaching_week_constants():
     assert config.MINUTES_PER_DAY == 545
     assert config.MINUTES_PER_WEEK == 2725
+
+
+@pytest.mark.parametrize(
+    "given",
+    [
+        "postgres://u:p@host.neon.tech/db?sslmode=require",
+        "postgresql://u:p@host.neon.tech/db?sslmode=require",
+        "postgresql+psycopg://u:p@host.neon.tech/db?sslmode=require",
+    ],
+)
+def test_hosted_database_urls_use_psycopg(monkeypatch, given):
+    s = _settings(monkeypatch, DATABASE_URL=given)
+    assert s.database_url == "postgresql+psycopg://u:p@host.neon.tech/db?sslmode=require"
