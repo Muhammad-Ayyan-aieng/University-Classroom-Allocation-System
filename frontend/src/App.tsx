@@ -1,0 +1,28 @@
+import { Navigate, Route, Routes } from 'react-router-dom'
+import { useAuth } from './auth'
+import Layout from './components/Layout'
+import Login from './pages/Login'
+import Placeholder from './pages/Placeholder'
+
+export default function App() {
+  const { username, ready } = useAuth()
+  if (!ready) return <div className="center muted">Loading…</div>
+  if (!username) return <Login />
+
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<Placeholder title="Dashboard" />} />
+        <Route path="allocate" element={<Placeholder title="Allocate classrooms" />} />
+        <Route path="timetables" element={<Placeholder title="Timetables" />} />
+        <Route path="lectures" element={<Placeholder title="Lectures" />} />
+        <Route path="classrooms" element={<Placeholder title="Classrooms" />} />
+        <Route path="faculties" element={<Placeholder title="Faculties" />} />
+        <Route path="teachers" element={<Placeholder title="Teachers" />} />
+        <Route path="reports" element={<Placeholder title="Reports" />} />
+        <Route path="history" element={<Placeholder title="History" />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
+      </Route>
+    </Routes>
+  )
+}
