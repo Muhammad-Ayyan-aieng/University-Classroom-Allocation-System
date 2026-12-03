@@ -21,13 +21,16 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     database_url: str = "postgresql+psycopg://ucas:change-me@127.0.0.1:5433/ucas"
+    # Neon: DATABASE_URL is the pooled connection (app traffic); DATABASE_URL_UNPOOLED is the
+    # direct one, needed for migrations (session-level operations do not work through PgBouncer).
+    database_url_unpooled: str = ""
     secret_key: str = "dev-insecure-secret-change-me"
     access_token_minutes: int = 60
     cors_origins: str = "http://localhost:5173"
     # Folder with the built frontend. If it exists, the API also serves the website (single-service hosting).
     static_dir: str = "static"
 
-    @field_validator("database_url")
+    @field_validator("database_url", "database_url_unpooled")
     @classmethod
     def _use_psycopg_driver(cls, v: str) -> str:
         # Hosted providers (Neon, Render) give "postgres://" or "postgresql://" URLs; we use the psycopg 3 driver.
@@ -35,6 +38,10 @@ class Settings(BaseSettings):
             if v.startswith(prefix):
                 return "postgresql+psycopg://" + v[len(prefix):]
         return v
+
+    @property
+    def migration_url(self) -> str:
+        return self.database_url_unpooled or self.database_url
 
     @property
     def cors_origin_list(self) -> list[str]:

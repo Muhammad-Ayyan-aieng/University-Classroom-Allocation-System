@@ -98,7 +98,10 @@ with sync_playwright() as p:
     page.click("button.tab:has-text('Teacher')")
     page.wait_for_selector(".filters .field > span:text-is('Teacher')")
     page.select_option(".filters select >> nth=0", index=1)
-    page.wait_for_timeout(800)
+    try:
+        page.wait_for_selector(".tt", timeout=10000)
+    except Exception:
+        pass
     check("teacher timetable renders", page.is_visible(".tt"))
 
     page.click("a.nav:has-text('Reports')")

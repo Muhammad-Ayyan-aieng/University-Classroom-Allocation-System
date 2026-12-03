@@ -13,7 +13,9 @@ from app.db import Base
 # access to the values within the .ini file in use.
 config = context.config
 if not config.get_main_option("sqlalchemy.url", "").startswith("postgresql"):
-    config.set_main_option("sqlalchemy.url", get_settings().database_url)
+    # Migrations use the direct (unpooled) connection when one is configured (Neon).
+    # "%" is doubled because Alembic's config uses ConfigParser interpolation.
+    config.set_main_option("sqlalchemy.url", get_settings().migration_url.replace("%", "%%"))
 
 # Interpret the config file for Python logging.
 # This line sets up loggers basically.
