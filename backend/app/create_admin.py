@@ -3,9 +3,11 @@
 Usage:
     python -m app.create_admin <username>
 The password is asked interactively (never passed on the command line).
+For scripted setup (e.g. Docker), set the UCAS_ADMIN_PASSWORD environment variable instead.
 """
 
 import getpass
+import os
 import sys
 
 from sqlalchemy import select
@@ -22,11 +24,12 @@ def main() -> int:
         print(__doc__)
         return 2
     username = sys.argv[1].strip()
-    password = getpass.getpass("Password: ")
+    from_env = os.environ.get("UCAS_ADMIN_PASSWORD")
+    password = from_env if from_env is not None else getpass.getpass("Password: ")
     if len(password) < MIN_PASSWORD_LENGTH:
         print(f"Password must be at least {MIN_PASSWORD_LENGTH} characters.")
         return 1
-    if password != getpass.getpass("Repeat password: "):
+    if from_env is None and password != getpass.getpass("Repeat password: "):
         print("Passwords do not match.")
         return 1
 

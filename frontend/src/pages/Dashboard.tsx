@@ -94,6 +94,7 @@ export default function Dashboard() {
 
         <div className="card">
           <h2>Classroom availability by day</h2>
+          <div className="table-wrap">
           <table>
             <thead>
               <tr>
@@ -121,6 +122,7 @@ export default function Dashboard() {
               ))}
             </tbody>
           </table>
+          </div>
         </div>
 
         <div className="card">
