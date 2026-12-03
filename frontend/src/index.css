@@ -190,3 +190,9 @@ details > summary { cursor: pointer; }
   .alloc { grid-template-columns: 1fr; }
 }
 a.btn { text-decoration: none; display: inline-block; }
+
+@media print {
+  .sidebar, .tabs, .filters, .page-head .btn { display: none !important; }
+  .shell { display: block; }
+  .card { box-shadow: none; border: none; }
+}

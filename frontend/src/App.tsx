@@ -8,7 +8,7 @@ import Dashboard from './pages/Dashboard'
 import Faculties from './pages/Faculties'
 import History from './pages/History'
 import Lectures from './pages/Lectures'
-import Placeholder from './pages/Placeholder'
+import Reports from './pages/Reports'
 import Teachers from './pages/Teachers'
 import Timetables from './pages/Timetables'
 
@@ -27,7 +27,7 @@ export default function App() {
         <Route path="classrooms" element={<Classrooms />} />
         <Route path="faculties" element={<Faculties />} />
         <Route path="teachers" element={<Teachers />} />
-        <Route path="reports" element={<Placeholder title="Reports" />} />
+        <Route path="reports" element={<Reports />} />
         <Route path="history" element={<History />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
