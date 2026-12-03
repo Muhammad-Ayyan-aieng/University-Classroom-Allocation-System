@@ -1,3 +1,6 @@
+# Development:  docker compose up -d db          (database only; run backend/frontend locally)
+# Full system:  docker compose up -d --build     (database + API + web on http://localhost:${WEB_PORT:-8080})
+
 services:
   db:
     image: postgres:17-alpine
@@ -7,7 +10,7 @@ services:
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change-me}
       POSTGRES_DB: ${POSTGRES_DB:-ucas}
     ports:
-      - "${POSTGRES_PORT:-5433}:5432"
+      - "127.0.0.1:${POSTGRES_PORT:-5433}:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
     healthcheck:
@@ -15,6 +18,28 @@ services:
       interval: 5s
       timeout: 3s
       retries: 10
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    profiles: ["full"]
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-ucas}:${POSTGRES_PASSWORD:-change-me}@db:5432/${POSTGRES_DB:-ucas}
+      SECRET_KEY: ${SECRET_KEY:-}
+      ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-60}
+      APP_ENV: production
+
+  web:
+    build: ./frontend
+    restart: unless-stopped
+    profiles: ["full"]
+    depends_on:
+      - backend
+    ports:
+      - "${WEB_PORT:-8080}:80"
 
 volumes:
   pgdata:

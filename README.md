@@ -1,22 +1,106 @@
 # University Classroom Allocation System
 
 A web application that helps a university administrator assign classrooms to lectures.
-The system recommends suitable classrooms and detects conflicts; the administrator always makes the final decision.
+The system recommends suitable classrooms and detects conflicts. The administrator always makes the final decision.
 
-Full requirements: [SRS.md](SRS.md).
+Full requirements and confirmed decisions: [SRS.md](SRS.md).
+
+## What it does
+
+- **Faculties, classrooms, teachers, lectures:** create, edit, activate/deactivate, soft delete.
+- **Recommendations:** for a lecture, lists free classrooms that are big enough, own-faculty rooms first, then shared rooms, smallest sufficient first. If nothing fits, the largest rooms are shown with their seat shortfall. Busy rooms appear in a separate "with conflict" list.
+- **Rules:**
+  - Teacher clashes are blocked when a lecture is saved and cannot be overridden.
+  - Another faculty's dedicated room can never be used.
+  - Capacity shortfalls and classroom double-bookings need an explicit acknowledgement and are recorded in the history.
+- **Timetables:** visual weekly grid by faculty, classroom (with free slots) or teacher.
+- **Dashboard, 7 reports, allocation history.**
+
+Teaching week: Monday–Friday, 08:30–17:35. Times can be entered to the minute.
 
 ## Stack
 
-- Backend: Python, FastAPI, SQLAlchemy, Alembic
-- Database: PostgreSQL
-- Frontend: React + TypeScript (Vite)
-- Packaging: Docker Compose
+| Part | Technology |
+|------|------------|
+| Backend | Python 3.13+, FastAPI, SQLAlchemy 2, Alembic |
+| Database | PostgreSQL 17 |
+| Frontend | React 19 + TypeScript (Vite), TanStack Query |
+| Deployment | Docker Compose (nginx serves the frontend and proxies `/api`) |
 
-## Quick start (development)
+## Run the full system with Docker
 
 ```bash
-cp .env.example .env          # then edit the values
-docker compose up -d db       # PostgreSQL on port 5433
+cp .env.example .env
+# Edit .env: set POSTGRES_PASSWORD and a random SECRET_KEY (at least 32 characters)
+docker compose --profile full up -d --build
 ```
 
-Backend and frontend instructions are added as those parts are built.
+Then create the administrator account (the password is asked interactively):
+
+```bash
+docker compose exec backend python -m app.create_admin admin
+```
+
+Open http://localhost:8080 (or the `WEB_PORT` you set).
+
+Optional, for a demo on an empty database:
+
+```bash
+docker compose exec backend python -m app.seed_demo
+```
+
+### Backups
+
+All data lives in the `pgdata` Docker volume. Back it up regularly, for example:
+
+```bash
+docker compose exec db pg_dump -U ucas ucas > backup-$(date +%F).sql
+```
+
+## Development
+
+```bash
+docker compose up -d db                     # PostgreSQL only, on localhost:5433
+
+cd backend
+python -m venv .venv
+.venv/Scripts/python -m pip install -r requirements-dev.txt     # Windows; use .venv/bin/python on Linux/macOS
+.venv/Scripts/python -m alembic upgrade head
+.venv/Scripts/python -m app.create_admin admin
+.venv/Scripts/python -m uvicorn app.main:app --reload --port 8000
+
+cd ../frontend
+npm install
+npm run dev                                  # http://localhost:5173, proxies /api to port 8000
+```
+
+If port 8000 is taken, run the API on another port and start Vite with `VITE_API_TARGET=http://localhost:<port>`.
+
+API documentation: http://localhost:8000/docs
+
+## Tests
+
+```bash
+cd backend && .venv/Scripts/python -m pytest        # 79 tests; uses a separate ucas_test database
+cd frontend && npm run build                        # type-check + production build
+```
+
+Browser smoke test (login, allocate, timetables, reports, history). It makes one real allocation in the target database:
+
+```bash
+pip install playwright
+UCAS_E2E_URL=http://localhost:8080 UCAS_E2E_PASSWORD=... python e2e/smoke_test.py
+```
+
+## Project layout
+
+```
+backend/app/
+  models.py            database tables
+  services/rules.py    pure scheduling rules (overlap, faculty, capacity, ranking)
+  services/scheduling.py, allocation.py, stats.py
+  routers/             API endpoints
+backend/alembic/       migrations
+frontend/src/pages/    one file per screen
+e2e/                   browser smoke test
+```

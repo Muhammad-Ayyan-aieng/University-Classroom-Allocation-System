@@ -18,6 +18,7 @@ LOCKOUT_MINUTES = 15
 class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=("../.env", ".env"), extra="ignore")
 
+    app_env: str = "development"
     database_url: str = "postgresql+psycopg://ucas:change-me@localhost:5433/ucas"
     secret_key: str = "dev-insecure-secret-change-me"
     access_token_minutes: int = 60
@@ -28,6 +29,12 @@ class Settings(BaseSettings):
         return [o.strip() for o in self.cors_origins.split(",") if o.strip()]
 
 
+INSECURE_SECRETS = {"", "dev-insecure-secret-change-me", "change-me", "change-me-to-a-long-random-string"}
+
+
 @lru_cache
 def get_settings() -> Settings:
-    return Settings()
+    s = Settings()
+    if s.app_env == "production" and (s.secret_key in INSECURE_SECRETS or len(s.secret_key) < 32):
+        raise RuntimeError("SECRET_KEY must be set to a random value of at least 32 characters in production.")
+    return s
