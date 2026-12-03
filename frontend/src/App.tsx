@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import { useAuth } from './auth'
 import Layout from './components/Layout'
 import Login from './pages/Login'
+import Faculties from './pages/Faculties'
 import Placeholder from './pages/Placeholder'
 
 export default function App() {
@@ -17,7 +18,7 @@ export default function App() {
         <Route path="timetables" element={<Placeholder title="Timetables" />} />
         <Route path="lectures" element={<Placeholder title="Lectures" />} />
         <Route path="classrooms" element={<Placeholder title="Classrooms" />} />
-        <Route path="faculties" element={<Placeholder title="Faculties" />} />
+        <Route path="faculties" element={<Faculties />} />
         <Route path="teachers" element={<Placeholder title="Teachers" />} />
         <Route path="reports" element={<Placeholder title="Reports" />} />
         <Route path="history" element={<Placeholder title="History" />} />
