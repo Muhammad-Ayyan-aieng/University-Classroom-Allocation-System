@@ -28,3 +28,6 @@ Thumbs.db
 
 # Frontend build copied into the backend (single-service image)
 backend/static/
+
+# Database backups (contain all data)
+backups/
