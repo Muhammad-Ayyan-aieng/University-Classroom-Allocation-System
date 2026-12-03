@@ -5,7 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_db
-from app.routers import allocations, auth, classrooms, faculties, lectures, teachers
+from app.routers import allocations, auth, classrooms, faculties, history, lectures, teachers
 
 settings = get_settings()
 
@@ -25,6 +25,7 @@ app.include_router(classrooms.router)
 app.include_router(teachers.router)
 app.include_router(lectures.router)
 app.include_router(allocations.router)
+app.include_router(history.router)
 
 
 @app.get("/api/health", tags=["health"])
