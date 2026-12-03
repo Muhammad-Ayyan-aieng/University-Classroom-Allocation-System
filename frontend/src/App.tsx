@@ -6,6 +6,7 @@ import Allocate from './pages/Allocate'
 import Classrooms from './pages/Classrooms'
 import Dashboard from './pages/Dashboard'
 import Faculties from './pages/Faculties'
+import History from './pages/History'
 import Lectures from './pages/Lectures'
 import Placeholder from './pages/Placeholder'
 import Teachers from './pages/Teachers'
@@ -27,7 +28,7 @@ export default function App() {
         <Route path="faculties" element={<Faculties />} />
         <Route path="teachers" element={<Teachers />} />
         <Route path="reports" element={<Placeholder title="Reports" />} />
-        <Route path="history" element={<Placeholder title="History" />} />
+        <Route path="history" element={<History />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>
