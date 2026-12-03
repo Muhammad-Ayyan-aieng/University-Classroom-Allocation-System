@@ -60,3 +60,8 @@ def test_security_headers(tmp_path):
 
 def test_no_build_means_not_mounted(tmp_path):
     assert mount_frontend(FastAPI(), tmp_path) is False
+
+
+def test_head_request_on_page(tmp_path):
+    c = _site(tmp_path)
+    assert c.head("/allocate").status_code == 200

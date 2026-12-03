@@ -1,0 +1,20 @@
+# Render Blueprint: one free web service. The database is on Neon (free); see DEPLOY.md.
+services:
+  - type: web
+    name: ucas
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /api/live
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: SECRET_KEY
+        generateValue: true
+      - key: ACCESS_TOKEN_MINUTES
+        value: "60"
+      - key: DATABASE_URL
+        sync: false # paste the Neon connection string in the Render dashboard

@@ -126,6 +126,11 @@ with sync_playwright() as p:
 
     page.click("a.nav:has-text('Dashboard')")
     page.wait_for_selector("text=Recent allocation activity")
+    # The dashboard first shows cached data, then refetches; wait for the new row.
+    try:
+        page.wait_for_selector(".card:has-text('Recent allocation activity') tbody tr", timeout=5000)
+    except Exception:
+        pass
     check("dashboard recent activity lists the allocation", page.locator(".card:has-text('Recent allocation activity') tbody tr").count() >= 1)
     page.screenshot(path=f"{OUT}/06-dashboard-after.png", full_page=True)
 
