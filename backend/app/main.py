@@ -5,6 +5,7 @@ from sqlalchemy.orm import Session
 
 from app.config import get_settings
 from app.db import get_db
+from app.frontend import add_security_headers, mount_frontend
 from app.routers import (
     allocations,
     auth,
@@ -20,6 +21,8 @@ from app.routers import (
 settings = get_settings()
 
 app = FastAPI(title="University Classroom Allocation System", version="1.0.0")
+
+add_security_headers(app, https=settings.app_env == "production")
 
 app.add_middleware(
     CORSMiddleware,
@@ -40,7 +43,17 @@ app.include_router(timetables.router)
 app.include_router(reports.router)
 
 
+@app.get("/api/live", tags=["health"])
+def live() -> dict[str, str]:
+    """Liveness check without touching the database (lets a hosted database sleep)."""
+    return {"status": "ok"}
+
+
 @app.get("/api/health", tags=["health"])
 def health(db: Session = Depends(get_db)) -> dict[str, str]:
     db.execute(text("SELECT 1"))
     return {"status": "ok", "database": "ok"}
+
+
+# Must come last: its catch-all route answers every GET that no API route matched.
+mount_frontend(app, settings.static_dir)
