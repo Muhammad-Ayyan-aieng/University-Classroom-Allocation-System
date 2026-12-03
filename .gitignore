@@ -31,3 +31,4 @@ backend/static/
 
 # Database backups (contain all data)
 backups/
+.neon
