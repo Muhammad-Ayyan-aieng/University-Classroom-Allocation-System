@@ -566,7 +566,7 @@ The application should be structured so additional faculties, classrooms, teache
 - Backend: Python, FastAPI, SQLAlchemy, Alembic migrations.
 - Database: PostgreSQL.
 - Frontend: React with TypeScript (Vite).
-- Packaging: Docker Compose, so the system can run on a university server, a cloud host, or a single machine (hosting not decided yet).
+- Packaging: Docker Compose (university server or any machine), or a single Docker image for free hosting on Render with a Neon database (see DEPLOY.md).
 - Regular database backups are required once deployed.
 
 ---
@@ -656,6 +656,7 @@ The system will act as an assistant that checks requirements, recommends suitabl
 | D10 | Time precision | Any minute. |
 | D11 | Stack | FastAPI + PostgreSQL + React (TypeScript), Docker Compose. |
 | D12 | Purpose | Real use at the university. |
-| D13 | Hosting | Not decided; Docker keeps all options open. |
+| D13 | Hosting | Free hosting for a single administrator: Render (web service) + Neon (PostgreSQL). Docker Compose stays available for a university server. |
 | D14 | Scale | 100–300 classrooms, 1,000–5,000 lectures/week. |
-| D15 | Initial data | Manual entry; Excel import stays a future enhancement. |
+| D15 | Initial data | Manual entry; Excel import stays a future enhancement. The production database starts empty except for the administrator account (no demo data). |
+| D16 | End of semester | One action frees every classroom (all active allocations cancelled, each logged in the history with the semester name). The administrator chooses to keep the lectures (unassigned, for reuse) or delete them all. Faculties, classrooms, teachers and history are kept. Requires typing "CLOSE SEMESTER". |
