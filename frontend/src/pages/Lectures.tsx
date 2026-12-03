@@ -4,6 +4,7 @@ import { ApiError, api } from '../api/client'
 import { useFaculties, useLectures, useSave, useTeachers } from '../api/hooks'
 import { DAYS, DAY_END, DAY_NAMES, DAY_START, type ConflictInfo, type Lecture, type Warning } from '../api/types'
 import { Empty, ErrorBox, Loading, Modal, PageHead } from '../components/ui'
+import { WarningList } from '../components/WarningList'
 
 interface FormState {
   subject_name: string
@@ -35,29 +36,6 @@ function toPayload(s: FormState) {
     start_time: s.start_time,
     end_time: s.end_time,
   }
-}
-
-export function WarningList({ warnings }: { warnings: Warning[] }) {
-  return (
-    <div className="alert alert-warning">
-      <ul style={{ margin: 0 }}>
-        {warnings.map((w, i) => (
-          <li key={i}>
-            {w.message}
-            {w.conflicts && (
-              <ul>
-                {w.conflicts.map((c: ConflictInfo) => (
-                  <li key={c.lecture_id}>
-                    {c.subject_name} ({c.teacher}, {c.faculty}) {c.start_time}–{c.end_time}, overlapping {c.overlap}
-                  </li>
-                ))}
-              </ul>
-            )}
-          </li>
-        ))}
-      </ul>
-    </div>
-  )
 }
 
 function LectureForm({ lecture, onClose }: { lecture: Lecture | null; onClose: () => void }) {
