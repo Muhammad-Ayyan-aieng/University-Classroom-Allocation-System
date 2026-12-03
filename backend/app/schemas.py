@@ -1,9 +1,10 @@
 from datetime import datetime, time
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, StringConstraints, field_validator
+from pydantic import BaseModel, ConfigDict, Field, PlainSerializer, StringConstraints, field_validator
 
-Name = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
+HHMM = Annotated[time, PlainSerializer(lambda v: v.strftime("%H:%M"), return_type=str)]
+Name =Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=120)]
 Day = Literal["MON", "TUE", "WED", "THU", "FRI"]
 
 
@@ -133,8 +134,8 @@ class LectureOut(ORM):
     faculty: FacultyRef
     student_count: int
     day: Day
-    start_time: time
-    end_time: time
+    start_time: HHMM
+    end_time: HHMM
     status: Literal["assigned", "unassigned"]
     classroom: ClassroomRef | None
     created_at: datetime
