@@ -57,3 +57,27 @@ def db():
 def client():
     with TestClient(app) as c:
         yield c
+
+
+ADMIN_USER = "admin"
+ADMIN_PASS = "correct-horse-battery"
+
+
+@pytest.fixture
+def admin(db):
+    from app.models import Administrator
+    from app.security import hash_password
+
+    a = Administrator(username=ADMIN_USER, password_hash=hash_password(ADMIN_PASS))
+    db.add(a)
+    db.commit()
+    return a
+
+
+@pytest.fixture
+def api(client, admin):
+    """Test client already logged in as the administrator."""
+    r = client.post("/api/auth/login", data={"username": ADMIN_USER, "password": ADMIN_PASS})
+    assert r.status_code == 200, r.text
+    client.headers["Authorization"] = f"Bearer {r.json()['access_token']}"
+    return client
