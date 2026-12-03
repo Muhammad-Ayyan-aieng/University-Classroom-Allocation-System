@@ -44,7 +44,11 @@ The code must be on GitHub first (`git push`).
    {"status":"ok","database":"ok"}
    ```
 
-## 3. Create the administrator (from your PC)
+## 3. Create the administrator
+
+**Easiest: in Render.** Add two environment variables, `ADMIN_USERNAME` and `ADMIN_PASSWORD` (at least 10 characters), and redeploy. On start the app creates that account if it doesn't exist yet; the log shows `admin bootstrap: created: administrator '...'`. It never changes an existing account. After your first successful login, **delete `ADMIN_PASSWORD` in Render**, so the password isn't kept in plain text there.
+
+**Or from your PC:**
 
 Run this in **PowerShell** (not Git Bash, which cannot hide the password prompt):
 

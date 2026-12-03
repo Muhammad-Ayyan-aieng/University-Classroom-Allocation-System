@@ -20,3 +20,7 @@ services:
         sync: false # Neon pooled connection string (host contains "-pooler")
       - key: DATABASE_URL_UNPOOLED
         sync: false # Neon direct connection string; used for migrations
+      - key: ADMIN_USERNAME
+        sync: false # first administrator, created on first start if it does not exist
+      - key: ADMIN_PASSWORD
+        sync: false # at least 10 characters; remove it after the first login

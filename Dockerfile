@@ -25,5 +25,5 @@ USER appuser
 
 # Render sets PORT; it is 8000 elsewhere.
 EXPOSE 8000
-# Apply database migrations, then start. The hosting proxy terminates HTTPS, so trust its forwarded headers.
-CMD ["sh", "-c", "python -m alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
+# Apply database migrations, create the first admin if ADMIN_USERNAME/ADMIN_PASSWORD are set, then start. The hosting proxy terminates HTTPS, so trust its forwarded headers.
+CMD ["sh", "-c", "python -m alembic upgrade head && python -m app.bootstrap_admin && exec uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --proxy-headers --forwarded-allow-ips='*'"]
