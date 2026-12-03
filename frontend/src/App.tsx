@@ -9,6 +9,7 @@ import Faculties from './pages/Faculties'
 import History from './pages/History'
 import Lectures from './pages/Lectures'
 import Reports from './pages/Reports'
+import Semester from './pages/Semester'
 import Teachers from './pages/Teachers'
 import Timetables from './pages/Timetables'
 
@@ -29,6 +30,7 @@ export default function App() {
         <Route path="teachers" element={<Teachers />} />
         <Route path="reports" element={<Reports />} />
         <Route path="history" element={<History />} />
+        <Route path="semester" element={<Semester />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

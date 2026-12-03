@@ -14,6 +14,7 @@ from app.routers import (
     history,
     lectures,
     reports,
+    semester,
     teachers,
     timetables,
 )
@@ -41,6 +42,7 @@ app.include_router(allocations.router)
 app.include_router(history.router)
 app.include_router(timetables.router)
 app.include_router(reports.router)
+app.include_router(semester.router)
 
 
 @app.get("/api/live", tags=["health"])

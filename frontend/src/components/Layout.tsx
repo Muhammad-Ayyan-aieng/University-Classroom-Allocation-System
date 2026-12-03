@@ -11,6 +11,7 @@ const NAV = [
   { to: '/teachers', label: 'Teachers' },
   { to: '/reports', label: 'Reports' },
   { to: '/history', label: 'History' },
+  { to: '/semester', label: 'End of semester' },
 ]
 
 export default function Layout() {
