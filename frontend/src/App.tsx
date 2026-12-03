@@ -8,6 +8,7 @@ import Faculties from './pages/Faculties'
 import Lectures from './pages/Lectures'
 import Placeholder from './pages/Placeholder'
 import Teachers from './pages/Teachers'
+import Timetables from './pages/Timetables'
 
 export default function App() {
   const { username, ready } = useAuth()
@@ -19,7 +20,7 @@ export default function App() {
       <Route element={<Layout />}>
         <Route index element={<Placeholder title="Dashboard" />} />
         <Route path="allocate" element={<Allocate />} />
-        <Route path="timetables" element={<Placeholder title="Timetables" />} />
+        <Route path="timetables" element={<Timetables />} />
         <Route path="lectures" element={<Lectures />} />
         <Route path="classrooms" element={<Classrooms />} />
         <Route path="faculties" element={<Faculties />} />
