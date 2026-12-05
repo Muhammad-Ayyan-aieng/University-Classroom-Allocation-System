@@ -14,6 +14,7 @@ Full requirements and confirmed decisions: [SRS.md](SRS.md).
   - Another faculty's dedicated room can never be used.
   - Capacity shortfalls and classroom double-bookings need an explicit acknowledgement and are recorded in the history.
 - **Timetables:** visual weekly grid by faculty, classroom (with free slots) or teacher.
+- **Free classrooms:** which classrooms are empty on a day and time (filter by faculty and seats), and when a chosen classroom is empty during the week.
 - **Dashboard, 7 reports, allocation history.**
 - **End of semester:** one action frees every classroom; keep the lectures for reuse or delete them all. History is kept.
 
@@ -62,7 +63,8 @@ All data lives in the `pgdata` Docker volume. Back it up regularly, for example:
 docker compose exec db pg_dump -U ucas ucas > backup-$(date +%F).sql
 ```
 
-For a hosted database (Neon), use `scriptsackup.ps1` and `scriptsestore.ps1` (see [DEPLOY.md](DEPLOY.md)).
+For a hosted database (Neon), use `scriptsackup.ps1` and `scripts
+estore.ps1` (see [DEPLOY.md](DEPLOY.md)).
 
 ## Development
 
@@ -88,7 +90,7 @@ API documentation: http://localhost:8000/docs
 ## Tests
 
 ```bash
-cd backend && .venv/Scripts/python -m pytest        # 97 tests; uses a separate ucas_test database
+cd backend && .venv/Scripts/python -m pytest        # 109 tests; uses a separate ucas_test database
 cd frontend && npm run build                        # type-check + production build
 ```
 
