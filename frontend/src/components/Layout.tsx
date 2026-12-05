@@ -5,6 +5,7 @@ const NAV = [
   { to: '/', label: 'Dashboard', end: true },
   { to: '/allocate', label: 'Allocate classrooms' },
   { to: '/timetables', label: 'Timetables' },
+  { to: '/free-rooms', label: 'Free classrooms' },
   { to: '/lectures', label: 'Lectures' },
   { to: '/classrooms', label: 'Classrooms' },
   { to: '/faculties', label: 'Faculties' },

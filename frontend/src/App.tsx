@@ -6,6 +6,7 @@ import Allocate from './pages/Allocate'
 import Classrooms from './pages/Classrooms'
 import Dashboard from './pages/Dashboard'
 import Faculties from './pages/Faculties'
+import FreeRooms from './pages/FreeRooms'
 import History from './pages/History'
 import Lectures from './pages/Lectures'
 import Reports from './pages/Reports'
@@ -24,6 +25,7 @@ export default function App() {
         <Route index element={<Dashboard />} />
         <Route path="allocate" element={<Allocate />} />
         <Route path="timetables" element={<Timetables />} />
+        <Route path="free-rooms" element={<FreeRooms />} />
         <Route path="lectures" element={<Lectures />} />
         <Route path="classrooms" element={<Classrooms />} />
         <Route path="faculties" element={<Faculties />} />

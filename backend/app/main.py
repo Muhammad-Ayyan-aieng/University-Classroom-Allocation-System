@@ -8,6 +8,7 @@ from app.db import get_db
 from app.frontend import add_security_headers, mount_frontend
 from app.routers import (
     allocations,
+    availability,
     auth,
     classrooms,
     faculties,
@@ -39,6 +40,7 @@ app.include_router(classrooms.router)
 app.include_router(teachers.router)
 app.include_router(lectures.router)
 app.include_router(allocations.router)
+app.include_router(availability.router)
 app.include_router(history.router)
 app.include_router(timetables.router)
 app.include_router(reports.router)
