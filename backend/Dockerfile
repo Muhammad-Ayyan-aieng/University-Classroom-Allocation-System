@@ -14,5 +14,5 @@ RUN useradd --create-home --uid 10001 appuser
 USER appuser
 
 EXPOSE 8000
-# Apply database migrations, then start the API.
-CMD ["sh", "-c", "python -m alembic upgrade head && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers"]
+# Apply database migrations, create the first admin if ADMIN_USERNAME/ADMIN_PASSWORD are set, then start the API.
+CMD ["sh", "-c", "python -m alembic upgrade head && python -m app.bootstrap_admin && exec uvicorn app.main:app --host 0.0.0.0 --port 8000 --proxy-headers"]

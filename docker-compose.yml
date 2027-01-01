@@ -31,6 +31,9 @@ services:
       SECRET_KEY: ${SECRET_KEY:-}
       ACCESS_TOKEN_MINUTES: ${ACCESS_TOKEN_MINUTES:-60}
       APP_ENV: production
+      # Optional: create the first administrator on start (only if it does not exist yet).
+      ADMIN_USERNAME: ${ADMIN_USERNAME:-}
+      ADMIN_PASSWORD: ${ADMIN_PASSWORD:-}
 
   web:
     build: ./frontend
