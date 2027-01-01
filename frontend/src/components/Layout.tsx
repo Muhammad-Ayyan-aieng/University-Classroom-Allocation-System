@@ -1,5 +1,6 @@
 import { NavLink, Outlet } from 'react-router-dom'
 import { useAuth } from '../auth'
+import BuiltBy from './BuiltBy'
 
 const NAV = [
   { to: '/', label: 'Dashboard', end: true },
@@ -40,7 +41,10 @@ export default function Layout() {
         </div>
       </aside>
       <main className="content">
-        <Outlet />
+        <div>
+          <Outlet />
+        </div>
+        <BuiltBy />
       </main>
     </div>
   )

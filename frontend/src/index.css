@@ -55,7 +55,11 @@ a { color: var(--primary); }
 .sidebar-foot .user { color: #fff; font-weight: 600; margin-bottom: 8px; }
 .sidebar .muted { color: #8a95a8; }
 .sidebar .btn-ghost { color: #c3cad6; border-color: #33425c; }
-.content { padding: 24px 28px; min-width: 0; }
+.content { padding: 24px 28px; min-width: 0; display: flex; flex-direction: column; }
+.content > div { min-width: 0; }
+.built-by { display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--muted); font-size: 12px; }
+.built-by strong { color: var(--text); }
+.content > .built-by { margin-top: auto; padding-top: 24px; }
 .page-head { display: flex; align-items: flex-end; gap: 12px; margin-bottom: 18px; flex-wrap: wrap; }
 .page-head .spacer { flex: 1; }
 
@@ -196,6 +200,6 @@ a.btn { text-decoration: none; display: inline-block; }
 
 @media print {
   .sidebar, .tabs, .filters, .page-head .btn { display: none !important; }
-  .shell { display: block; }
+  .shell, .content { display: block; }
   .card { box-shadow: none; border: none; }
 }

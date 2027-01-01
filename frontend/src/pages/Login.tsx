@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react'
 import { useAuth } from '../auth'
+import BuiltBy from '../components/BuiltBy'
 
 export default function Login() {
   const { login } = useAuth()
@@ -49,6 +50,7 @@ export default function Login() {
         <button className="btn btn-primary btn-block" disabled={busy}>
           {busy ? 'Signing in…' : 'Sign in'}
         </button>
+        <BuiltBy />
       </form>
     </div>
   )
